@@ -30,3 +30,14 @@ This project simulates wireless localization using MATLAB.
 ## Author
 
 Benny Shih
+### Day 1
+- Draw three base stations
+- Draw mobile station
+- Calculate TOA distances
+- Draw TOA circles
+- Draw AOA line (48°)
+
+### Day 2
+- Build TOA trilateration equations
+- Solve the mobile station position
+- Estimate the mobile station coordinates
