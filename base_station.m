@@ -38,7 +38,7 @@ r2 = norm(MS-BS2);
 r3 = norm(MS-BS3);
 
 % ===== 加入100公尺誤差 =====
-error = 100;
+error = 0;
 
 r1 = r1 + error;
 r2 = r2 + error;
@@ -68,6 +68,31 @@ plot(x, y, 'm', 'LineWidth', 2);
 legend('BS1','BS2','BS3','MS','r1','r2','r3','AOA 48°');
 
 title('TOA + AOA 基地台定位');
+
+%=========================
+% TOA 三邊定位
+%=========================
+
+syms x y
+
+eq1 = (x-BS1(1))^2 + (y-BS1(2))^2 == r1^2;
+eq2 = (x-BS2(1))^2 + (y-BS2(2))^2 == r2^2;
+eq3 = (x-BS3(1))^2 + (y-BS3(2))^2 == r3^2;
+
+% 求解手機位置
+sol = solve([eq1, eq2], [x, y]);
+
+disp('估測手機位置：');
+disp(sol.x);
+disp(sol.y);
+
+
+
+
+
+
+
+
 
 
 
